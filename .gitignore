@@ -1,0 +1,6 @@
+*.tar.*
+*.src.rpm
+pkg
+src
+*/.git
+*/.gitignore

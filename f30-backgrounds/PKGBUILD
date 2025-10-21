@@ -1,0 +1,32 @@
+# $Id$
+# Original maintainer: Alireza Ayinmehr <alireza.darksun@gmail.com>
+# Contributor: Mohammadreza Abdollahzadeh <morealaz at gmail dot com>
+pkgname=f30-backgrounds
+pkgver=30.1.2
+_string=$(curl -sL "https://archives.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/source/tree/Packages/$(echo $pkgname | head -c 1)" | grep "${pkgname}" | cut -d '"' -f 6)
+_rhver=$(echo ${_string} | sed "s/${pkgname}-//g" | sed 's/.src.rpm//g')
+pkgrel=$(echo ${_rhver} | cut -d '-' -f 2| sed 's/.fc[0-9]*//g')
+pkgdesc="Fedora 30 backgrounds."
+arch=("i686" "x86_64")
+url="https://fedoraproject.org/wiki/Artwork/MediaArt/F30"
+license=("CC-BY-SA")
+_rhlink="https://archives.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/source/tree/Packages"
+source=("${_rhlink}/f/${pkgname}-${_rhver}.src.rpm")
+sha256sums=('46cb26159f413a56d437a4717cdcb3183647b7cdfed6918868cc25123f4ba872')
+
+prepare()  {
+  tar -xvJf ./${pkgname}-${pkgver}.tar.xz
+  rm -r ./${pkgname}-${pkgver}.tar.xz
+  rm -r ./${pkgname}.spec
+}
+
+build() {
+  cd ./${pkgname}
+  make
+}
+
+package() {    
+  cd ./${pkgname}
+  make install DESTDIR="${pkgdir}"
+}
+# vim:set ts=2 sw=2 et:
